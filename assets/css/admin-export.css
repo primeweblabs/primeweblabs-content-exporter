@@ -1,0 +1,83 @@
+/* PWL Export Data — Admin Styles */
+.pwl-export-list-btn {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5px;
+	margin-left: 6px !important;
+	vertical-align: middle;
+}
+
+.pwl-export-list-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 1;
+}
+
+.pwl-export-settings-wrap {
+	max-width: 1080px;
+}
+
+.pwl-export-card {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 20px 24px;
+	margin-top: 20px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.pwl-export-card h2 {
+	margin-top: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.pwl-export-field-actions {
+	display: flex;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.pwl-export-checkbox-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 8px 16px;
+	margin-bottom: 14px;
+}
+
+.pwl-export-checkbox-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.pwl-export-meta-box {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px dashed #dcdcde;
+}
+
+.pwl-export-meta-lists {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 10px;
+}
+
+.pwl-export-quick-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+@media (max-width: 782px) {
+	.pwl-export-meta-lists {
+		grid-template-columns: 1fr;
+	}
+}
