@@ -1,8 +1,9 @@
-# PWL Export Data
+# PrimeWebLabs Content Exporter
 
-A lightweight, theme-independent WordPress plugin that adds one-click **CSV** and **JSON** **Export** buttons to all Post Types, Custom Post Types, Taxonomies, and the Media Library, paired with a global field inclusion/exclusion settings page under **Tools → PWL Export Data**.
+A lightweight, theme-independent WordPress plugin that adds one-click **CSV** and **JSON** **Export** buttons to all Post Types, Custom Post Types, Taxonomies, and the Media Library, paired with a global field inclusion/exclusion settings page under **Tools → PrimeWebLabs Content Exporter**.
 
-- **Repository:** https://github.com/primeweblabs/pwl-export-data
+- **Author:** [Prime Web Labs](https://primeweblabs.com)
+- **Repository:** https://github.com/primeweblabs/primeweblabs-content-exporter
 - **License:** GPLv2 or later (`LICENSE`)
 - **Requires WordPress:** 6.0+
 - **Requires PHP:** 8.0+
@@ -15,7 +16,7 @@ A lightweight, theme-independent WordPress plugin that adds one-click **CSV** an
   - Automatically discovers all UI-visible (`show_ui => true`) Post Types (Posts, Pages, and any Custom Post Type), Taxonomies, and the Media Library (`upload.php`, both List and Grid views).
   - Places a native **Export** button next to the page heading / *Add New* action.
   - Preserves active list-table filters (search query `s`, `post_status`, date `m`, `author`, `post_mime_type`, and taxonomy filters).
-- **Global Export Settings (`Tools → PWL Export Data`):**
+- **Global Export Settings (`Tools → PrimeWebLabs Content Exporter`):**
   - Choose default export format: **CSV** (UTF-8 BOM for Excel & Google Sheets) or **JSON**.
   - Enable or exclude specific Post Types, Taxonomies, and Media Library export buttons.
   - Toggle individual core fields per entity group (with **Select All / Deselect All** controls):
@@ -34,19 +35,19 @@ A lightweight, theme-independent WordPress plugin that adds one-click **CSV** an
 
 ## Installation
 
-1. Clone or download this repository into `wp-content/plugins/pwl-export-data/`:
+1. Clone or download this repository into `wp-content/plugins/primeweblabs-content-exporter/`:
    ```bash
-   git clone https://github.com/primeweblabs/pwl-export-data.git wp-content/plugins/pwl-export-data
+   git clone https://github.com/primeweblabs/primeweblabs-content-exporter.git wp-content/plugins/primeweblabs-content-exporter
    ```
-2. Activate **PWL Export Data** under **Plugins → Installed Plugins**.
-3. Configure your format and included/excluded fields under **Tools → PWL Export Data**.
+2. Activate **PrimeWebLabs Content Exporter** under **Plugins → Installed Plugins**.
+3. Configure your format and included/excluded fields under **Tools → PrimeWebLabs Content Exporter**.
 
 ---
 
 ## Plugin Structure
 
 ```text
-pwl-export-data/
+primeweblabs-content-exporter/
 ├── assets/
 │   ├── css/admin-export.css
 │   └── js/admin-export.js
@@ -55,7 +56,7 @@ pwl-export-data/
 │   ├── class-pwl-export-handler.php
 │   └── class-pwl-export-settings.php
 ├── LICENSE
-├── pwl-export-data.php
+├── primeweblabs-content-exporter.php
 ├── README.md
 ├── readme.txt
 └── uninstall.php
@@ -65,4 +66,4 @@ pwl-export-data/
 
 ## Contributing & Issues
 
-Bug reports and pull requests are welcome at https://github.com/primeweblabs/pwl-export-data/issues.
+Bug reports and pull requests are welcome at https://github.com/primeweblabs/primeweblabs-content-exporter/issues.

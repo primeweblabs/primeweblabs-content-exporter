@@ -3,9 +3,9 @@
  * Admin Export Buttons Injector
  *
  * Adds Export buttons to all Post Types (edit.php), Taxonomies (edit-tags.php),
- * and Media Library (upload.php), and loads assets for Tools -> PWL Export Data.
+ * and Media Library (upload.php), and loads assets for Tools -> PrimeWebLabs Content Exporter.
  *
- * @package PWL_Export_Data
+ * @package PrimeWebLabs_Content_Exporter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,7 +48,7 @@ class PWL_Export_Buttons {
 	 * @param string $hook_suffix Current admin page hook suffix.
 	 */
 	public static function enqueue_admin_assets( $hook_suffix ) {
-		$is_settings_page = ( 'tools_page_pwl-export-data' === $hook_suffix );
+		$is_settings_page = ( 'tools_page_primeweblabs-content-exporter' === $hook_suffix );
 		$is_list_screen   = in_array( $hook_suffix, array( 'edit.php', 'upload.php', 'edit-tags.php' ), true );
 
 		if ( ! $is_settings_page && ! $is_list_screen ) {
@@ -56,14 +56,14 @@ class PWL_Export_Buttons {
 		}
 
 		wp_enqueue_style(
-			'pwl-export-data-admin',
+			'primeweblabs-content-exporter-admin',
 			PWL_EXPORT_DATA_URL . 'assets/css/admin-export.css',
 			array(),
 			PWL_EXPORT_DATA_VERSION
 		);
 
 		wp_enqueue_script(
-			'pwl-export-data-admin',
+			'primeweblabs-content-exporter-admin',
 			PWL_EXPORT_DATA_URL . 'assets/js/admin-export.js',
 			array(),
 			PWL_EXPORT_DATA_VERSION,
@@ -73,7 +73,7 @@ class PWL_Export_Buttons {
 		if ( $is_list_screen ) {
 			$export_config = self::resolve_current_screen_export( $hook_suffix );
 			if ( $export_config ) {
-				wp_localize_script( 'pwl-export-data-admin', 'pwlExportData', $export_config );
+				wp_localize_script( 'primeweblabs-content-exporter-admin', 'pwlExportData', $export_config );
 			}
 		}
 	}
@@ -110,7 +110,7 @@ class PWL_Export_Buttons {
 				'url'   => self::get_export_url( 'post_type', $post_type, $filters ),
 				'label' => sprintf(
 					/* translators: 1: Post type label, 2: Export format */
-					__( 'Export %1$s (%2$s)', 'pwl-export-data' ),
+					__( 'Export %1$s (%2$s)', 'primeweblabs-content-exporter' ),
 					$pt_obj->labels->name,
 					$format
 				),
@@ -138,7 +138,7 @@ class PWL_Export_Buttons {
 				'url'   => self::get_export_url( 'media', 'attachment', $filters ),
 				'label' => sprintf(
 					/* translators: %s: Export format */
-					__( 'Export Media (%s)', 'pwl-export-data' ),
+					__( 'Export Media (%s)', 'primeweblabs-content-exporter' ),
 					$format
 				),
 			);
@@ -171,7 +171,7 @@ class PWL_Export_Buttons {
 				'url'   => self::get_export_url( 'taxonomy', $taxonomy, $filters ),
 				'label' => sprintf(
 					/* translators: 1: Taxonomy label, 2: Export format */
-					__( 'Export %1$s (%2$s)', 'pwl-export-data' ),
+					__( 'Export %1$s (%2$s)', 'primeweblabs-content-exporter' ),
 					$tx_obj->labels->name,
 					$format
 				),

@@ -1,16 +1,17 @@
 <?php
 /**
- * Plugin Name: PWL Export Data
+ * Plugin Name: PrimeWebLabs Content Exporter
  * Description: Adds CSV/JSON Export buttons to all Post Types (Posts, Pages, Custom Post Types), Taxonomies, and Media Library, with a global field inclusion/exclusion settings page under Tools.
  * Version: 1.0.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Prime Web Labs
- * Text Domain: pwl-export-data
+ * Author URI: https://primeweblabs.com
+ * Text Domain: primeweblabs-content-exporter
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package PWL_Export_Data
+ * @package PrimeWebLabs_Content_Exporter
  */
 
 // Exit if accessed directly.
@@ -45,8 +46,8 @@ add_action( 'plugins_loaded', 'pwl_export_data_init' );
  * @return array
  */
 function pwl_export_data_plugin_action_links( $links ) {
-	$settings_url  = admin_url( 'tools.php?page=pwl-export-data' );
-	$settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Export Settings', 'pwl-export-data' ) . '</a>';
+	$settings_url  = admin_url( 'tools.php?page=primeweblabs-content-exporter' );
+	$settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Export Settings', 'primeweblabs-content-exporter' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }
