@@ -1,10 +1,10 @@
 <?php
 /**
- * Uninstall handler for PWL Export Data.
+ * Uninstall handler for PrimeWebLabs Content Exporter.
  *
  * Removes plugin settings from wp_options when deleted via WordPress Admin.
  *
- * @package PWL_Export_Data
+ * @package PrimeWebLabs_Content_Exporter
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

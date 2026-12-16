@@ -3,9 +3,9 @@
  * Export Handler (admin-post.php?action=pwl_export_data)
  *
  * Streams CSV or JSON exports for any Post Type, Media Library, or Taxonomy
- * using the field inclusion/exclusion rules configured in Tools -> PWL Export Data.
+ * using the field inclusion/exclusion rules configured in Tools -> PrimeWebLabs Content Exporter.
  *
- * @package PWL_Export_Data
+ * @package PrimeWebLabs_Content_Exporter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -35,24 +35,24 @@ class PWL_Export_Handler {
 		if ( 'post_type' === $entity_group ) {
 			$pt_obj = get_post_type_object( $entity_slug );
 			if ( ! $pt_obj || ! $pt_obj->show_ui || 'attachment' === $entity_slug ) {
-				wp_die( esc_html__( 'Invalid post type for export.', 'pwl-export-data' ), '', array( 'response' => 400 ) );
+				wp_die( esc_html__( 'Invalid post type for export.', 'primeweblabs-content-exporter' ), '', array( 'response' => 400 ) );
 			}
 			if ( in_array( $entity_slug, $settings['disabled_post_types'], true ) ) {
-				wp_die( esc_html__( 'Export is disabled for this post type in Export Settings.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'Export is disabled for this post type in Export Settings.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 			$cap = ! empty( $pt_obj->cap->edit_posts ) ? $pt_obj->cap->edit_posts : 'edit_posts';
 			if ( ! current_user_can( $cap ) && ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'You do not have permission to export this post type.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'You do not have permission to export this post type.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 
 			$rows = self::collect_post_rows( $entity_slug, $settings );
 			self::send_download( $entity_slug, $format, $rows );
 		} elseif ( 'media' === $entity_group ) {
 			if ( empty( $settings['enable_media'] ) ) {
-				wp_die( esc_html__( 'Media export is disabled in Export Settings.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'Media export is disabled in Export Settings.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 			if ( ! current_user_can( 'upload_files' ) && ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'You do not have permission to export media.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'You do not have permission to export media.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 
 			$rows = self::collect_media_rows( $settings );
@@ -60,21 +60,21 @@ class PWL_Export_Handler {
 		} elseif ( 'taxonomy' === $entity_group ) {
 			$tx_obj = get_taxonomy( $entity_slug );
 			if ( ! $tx_obj || ! $tx_obj->show_ui ) {
-				wp_die( esc_html__( 'Invalid taxonomy for export.', 'pwl-export-data' ), '', array( 'response' => 400 ) );
+				wp_die( esc_html__( 'Invalid taxonomy for export.', 'primeweblabs-content-exporter' ), '', array( 'response' => 400 ) );
 			}
 			if ( in_array( $entity_slug, $settings['disabled_taxonomies'], true ) ) {
-				wp_die( esc_html__( 'Export is disabled for this taxonomy in Export Settings.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'Export is disabled for this taxonomy in Export Settings.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 			$cap = ! empty( $tx_obj->cap->manage_terms ) ? $tx_obj->cap->manage_terms : 'manage_categories';
 			if ( ! current_user_can( $cap ) && ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( 'You do not have permission to export this taxonomy.', 'pwl-export-data' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'You do not have permission to export this taxonomy.', 'primeweblabs-content-exporter' ), '', array( 'response' => 403 ) );
 			}
 
 			$rows = self::collect_taxonomy_rows( $entity_slug, $settings );
 			self::send_download( $entity_slug, $format, $rows );
 		}
 
-		wp_die( esc_html__( 'Unsupported export target.', 'pwl-export-data' ), '', array( 'response' => 400 ) );
+		wp_die( esc_html__( 'Unsupported export target.', 'primeweblabs-content-exporter' ), '', array( 'response' => 400 ) );
 	}
 
 	/**

@@ -25,7 +25,7 @@
 			}
 		}
 
-		// 2. Select All / Deselect All helpers on Tools -> PWL Export Data.
+		// 2. Select All / Deselect All helpers on Tools -> PrimeWebLabs Content Exporter.
 		document.querySelectorAll('.pwl-export-select-all, .pwl-export-deselect-all').forEach(function (button) {
 			button.addEventListener('click', function () {
 				var target = button.getAttribute('data-target');
